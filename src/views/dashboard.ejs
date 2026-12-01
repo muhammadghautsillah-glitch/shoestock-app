@@ -1,14 +1,63 @@
+
 <%- include('partials/start', { active: 'dashboard' }) %>
 
-<div class="judul-halaman">
-  <h1>Dashboard</h1>
-  <p class="sub">Halo, <strong><%= user.username %></strong>. Pilih menu untuk mulai.</p>
-</div>
+<section class="dashboard-modern">
 
-<div class="menu-grid">
-  <a class="menu-kartu" href="/products">Data Sepatu<small>Tambah, ubah, dan hapus data sepatu</small></a>
-  <a class="menu-kartu" href="/stock">Stok Masuk/Keluar<small>Catat barang masuk dan keluar</small></a>
-  <a class="menu-kartu" href="/reports">Laporan<small>Ringkasan stok dan ekspor CSV</small></a>
-</div>
+  <div class="dashboard-header">
+    <div>
+      <span class="dashboard-label">SHOESTOCK MANAGEMENT</span>
+      <h1>Dashboard</h1>
+      <p>Selamat datang kembali, <strong><%= user.username %></strong>!</p>
+      <p class="dashboard-description">
+        Kelola persediaan sepatu dengan lebih mudah, cepat, dan terorganisir.
+      </p>
+    </div>
+    <div class="dashboard-header-icon">👟</div>
+  </div>
+
+  <div class="dashboard-section-title">
+    <div>
+      <h2>Menu Utama</h2>
+      <p>Pilih fitur yang ingin Anda gunakan.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-menu">
+
+    <a class="dashboard-card" href="/products">
+      <div class="dashboard-card-icon orange">👟</div>
+      <div class="dashboard-card-content">
+        <h3>Data Sepatu</h3>
+        <p>Kelola data sepatu, merek, ukuran, harga, warna, dan persediaan.</p>
+        <span class="dashboard-card-link">Kelola Data <span>→</span></span>
+      </div>
+    </a>
+
+    <a class="dashboard-card" href="/stock">
+      <div class="dashboard-card-icon green">📦</div>
+      <div class="dashboard-card-content">
+        <h3>Stok Masuk/Keluar</h3>
+        <p>Catat transaksi barang masuk dan keluar serta pantau perubahan stok.</p>
+        <span class="dashboard-card-link">Kelola Stok <span>→</span></span>
+      </div>
+    </a>
+
+    <a class="dashboard-card" href="/reports">
+      <div class="dashboard-card-icon blue">📊</div>
+      <div class="dashboard-card-content">
+        <h3>Laporan</h3>
+        <p>Lihat ringkasan persediaan dan unduh laporan stok sepatu.</p>
+        <span class="dashboard-card-link">Lihat Laporan <span>→</span></span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="dashboard-footer">
+    <span>👋</span>
+    <p>Pastikan data dan transaksi stok selalu diperbarui agar persediaan tetap akurat.</p>
+  </div>
+
+</section>
 
 <%- include('partials/end') %>
