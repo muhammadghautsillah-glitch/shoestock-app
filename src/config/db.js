@@ -5,6 +5,10 @@ if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL belum diatur di file .env');
 }
 
+console.log(
+  'HOST DATABASE:',
+  new URL(process.env.DATABASE_URL).hostname
+);
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: true },
