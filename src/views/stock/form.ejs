@@ -1,55 +1,75 @@
+
 <%- include('../partials/start', { active: 'stock' }) %>
 
-<div class="judul-halaman">
-  <h1>Stok Masuk/Keluar</h1>
-  <p class="sub">Catat barang masuk atau keluar. Stok sepatu berubah otomatis.</p>
-</div>
+<section class="stock-page">
 
-<div class="kartu-form">
-  <% if (success) { %>
-    <p class="pesan-sukses">Stok berhasil diperbarui.</p>
-  <% } %>
+  <div class="stock-hero">
+    <div>
+      <span class="stock-label">SHOESTOCK MANAGEMENT</span>
+      <h1>Stok Masuk/Keluar</h1>
+      <p>Catat barang masuk dan keluar dengan mudah dan terorganisir.</p>
+    </div>
+    <div class="stock-hero-icon">📦</div>
+  </div>
 
-  <% if (errors.length > 0) { %>
-    <ul class="pesan-error">
-      <% errors.forEach(function(e) { %><li><%= e %></li><% }); %>
-    </ul>
-  <% } %>
+  <div class="stock-panel">
+    <div class="stock-panel-heading">
+      <div>
+        <h2>Formulir Pergerakan Stok</h2>
+        <p>Lengkapi informasi berikut untuk memperbarui persediaan.</p>
+      </div>
+    </div>
 
-  <form method="POST" action="/stock">
-    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% if (success) { %>
+      <p class="pesan-sukses">Stok berhasil diperbarui.</p>
+    <% } %>
 
-    <div class="field">
-      <label for="product_id">Sepatu</label>
-      <select id="product_id" name="product_id" required>
-        <% products.forEach(function(p) { %>
-          <option value="<%= p.id %>">
-            <%= p.name %> - ukuran <%= p.size %> - <%= p.color %> (stok: <%= p.stock %>)
-          </option>
+    <% if (errors.length > 0) { %>
+      <ul class="pesan-error">
+        <% errors.forEach(function(e) { %>
+          <li><%= e %></li>
         <% }); %>
-      </select>
-    </div>
+      </ul>
+    <% } %>
 
-    <div class="field">
-      <label for="type">Jenis</label>
-      <select id="type" name="type" required>
-        <option value="in">Barang masuk</option>
-        <option value="out">Barang keluar</option>
-      </select>
-    </div>
+    <form method="POST" action="/stock" class="stock-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
-    <div class="field">
-      <label for="quantity">Jumlah</label>
-      <input type="number" id="quantity" name="quantity" min="1" required>
-    </div>
+      <div class="field">
+        <label for="product_id">Pilih Sepatu</label>
+        <select id="product_id" name="product_id" required>
+          <% products.forEach(function(p) { %>
+            <option value="<%= p.id %>">
+              <%= p.name %> - ukuran <%= p.size %> - <%= p.color %> (stok: <%= p.stock %>)
+            </option>
+          <% }); %>
+        </select>
+      </div>
 
-    <div class="field">
-      <label for="note">Catatan (opsional)</label>
-      <input type="text" id="note" name="note" maxlength="255">
-    </div>
+      <div class="field">
+        <label for="type">Jenis Pergerakan</label>
+        <select id="type" name="type" required>
+          <option value="in">Barang masuk</option>
+          <option value="out">Barang keluar</option>
+        </select>
+      </div>
 
-    <button type="submit" class="btn-aksen">Simpan</button>
-  </form>
-</div>
+      <div class="field">
+        <label for="quantity">Jumlah Sepatu</label>
+        <input type="number" id="quantity" name="quantity" min="1" placeholder="Masukkan jumlah" required>
+      </div>
+
+      <div class="field">
+        <label for="note">Catatan (Opsional)</label>
+        <input type="text" id="note" name="note" maxlength="255" placeholder="Tambahkan keterangan">
+      </div>
+
+      <button type="submit" class="btn-aksen stock-submit">
+        Simpan Perubahan Stok →
+      </button>
+    </form>
+  </div>
+
+</section>
 
 <%- include('../partials/end') %>
